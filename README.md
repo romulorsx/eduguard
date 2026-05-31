@@ -269,24 +269,6 @@ eduguard
 
 5. Clique em **Save**.
 
-### Opção 2 — Criar pelo terminal
-
-Se o PostgreSQL estiver configurado no PATH, rode:
-
-```bash
-createdb -U postgres eduguard
-```
-
-Se pedir senha, digite a senha do usuário `postgres`.
-
-### Opção 3 — Criar pelo SQL Shell ou Query Tool
-
-Também é possível criar usando SQL:
-
-```sql
-CREATE DATABASE eduguard;
-```
-
 ---
 
 ## 5. Criar as Tabelas e Popular o Banco
