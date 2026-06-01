@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS RespostaComunicado CASCADE;
 DROP TABLE IF EXISTS LogSistema CASCADE;
 DROP TABLE IF EXISTS EntradaSaida CASCADE;
 DROP TABLE IF EXISTS ResponsavelAluno CASCADE;
@@ -198,6 +199,22 @@ CREATE TABLE AvisoResponsavel (
     PRIMARY KEY (IdAviso, IdResponsavel),
     CONSTRAINT FK_AvisoResp_Aviso FOREIGN KEY (IdAviso) REFERENCES Aviso(IdAviso),
     CONSTRAINT FK_AvisoResp_Resp FOREIGN KEY (IdResponsavel) REFERENCES Responsavel(IdResponsavel)
+);
+
+CREATE TABLE RespostaComunicado (
+    IdResposta INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    IdComunicado INT NOT NULL,
+    IdResponsavel INT NOT NULL,
+    Mensagem TEXT NOT NULL,
+    DataHora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT FK_RespostaComunicado_Aviso
+        FOREIGN KEY (IdComunicado)
+        REFERENCES Aviso (IdAviso)
+        ON DELETE CASCADE,
+    CONSTRAINT FK_RespostaComunicado_Responsavel
+        FOREIGN KEY (IdResponsavel)
+        REFERENCES Responsavel (IdResponsavel)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE ResponsavelAluno (
